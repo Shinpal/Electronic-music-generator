@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>EMG v0.96</title>
+<title>EMG v0.97</title>
 <style>
 :root{--bg:#0b0c0f;--panel:#14171c;--panel2:#1b1f26;--panel3:#232832;--line:#2a2f38;--ink:#eceef2;--dim:#858c97;--acc:#ff7a2f;--sel:#a8e02e;--ok:#38d27a;--warn:#ffc940;--bad:#ff4d5e;--rec:#ff3b4e;--ks:96px;--tc:#ff7a2f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -18,7 +18,7 @@ header{display:flex;align-items:center;gap:7px;min-width:0}
 .btn.rec.on{background:var(--rec);border-color:var(--rec);color:#fff}
 .btn.sm{height:32px;min-width:36px;padding:0 9px;font-size:11.5px}
 .btn.big{min-width:64px;font-size:15px}
-#bPlay{width:128px}#bPlay .sI{display:none}#bPlay.on .pI{display:none}#bPlay.on .sI{display:inline}
+#bPlay{width:92px}#bPlay .sI{display:none}#bPlay.on .pI{display:none}#bPlay.on .sI{display:inline}
 header .btn{padding:0 9px}header .btn.big{min-width:54px}#tabSeq,#tabSong,#tabMix{padding:0 10px}header{gap:6px}.mstTop{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}.insRt{margin-left:10px;display:flex!important;flex-direction:column;justify-content:center;line-height:1.1;opacity:1!important;flex:0 0 auto!important;min-width:120px;color:#e9edf2!important;background:var(--panel2)!important;border:1px solid var(--line)!important}.insRt.on{background:var(--sel)!important;color:#111!important}.insRt small{font-size:8.5px;opacity:.75}#projName{flex:1 1 0;min-width:0;height:40px;display:flex;align-items:center;gap:8px;padding:0 10px;overflow:hidden;cursor:pointer}#projName .pnL{font-size:9.5px;letter-spacing:.12em;color:var(--dim);flex:0 0 auto}#projName b{font-size:15px;font-weight:800;color:#e9edf2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#projName i{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#ffb020;display:none}#projName.un i{display:block}#projName.nar .pnL{display:none}#projName.nar{padding:0 4px}#kRead{flex:0 0 116px;min-width:0;height:40px;border:1px solid var(--line);border-radius:9px;background:#0b0d10;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;overflow:hidden}#kRead b{font-size:11px;color:var(--dim);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#kRead span{font-size:17px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}header .logo small{display:none}
 .btn:disabled{opacity:.35}
 .seg{display:flex;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:0 0 auto}
@@ -443,8 +443,8 @@ select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);bo
 
 #mxOv{position:fixed;left:6px;right:6px;bottom:6px;z-index:55;display:none;flex-direction:column;gap:6px;background:var(--panel,#14171c);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 #mxOv.on{display:flex}
-.mxTop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.mxTitle{font-weight:800;letter-spacing:.14em;font-size:13px;margin-right:auto;display:flex;flex-direction:column}.mxTitle small{font-weight:600;letter-spacing:.02em;color:var(--dim);font-size:10px}
+.mxTop{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}.mxTop>.btn,.mxTop>.seg{flex:none}.mxTop .btn.sm{padding-left:9px;padding-right:9px}
+.mxTitle{font-weight:800;letter-spacing:.14em;font-size:13px;margin-right:auto;display:flex;flex-direction:column;min-width:0;flex:1 1 auto;overflow:hidden}.mxTitle small{font-weight:600;letter-spacing:.02em;color:var(--dim);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mxGrid{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);grid-template-rows:30px;gap:3px;overflow:auto}
 .mxCorner{font-size:11px;font-weight:800;color:#5fe08f;display:flex;align-items:center;justify-content:center}
 .mxScene{--bk:var(--acc);height:30px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--bk);font-size:11px;font-weight:800;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
@@ -504,14 +504,17 @@ select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);bo
 .fwin .fxwEd>.st{display:none}.fwin .fxwEd{width:100%;align-self:flex-start;display:flex;flex-direction:column;gap:6px}.fwin .fxwEd .mkg{width:100%}.fwin .fxwEd>.btn{align-self:flex-start}.fwin .fxwEd .mstTop{margin:0}
 .fwin canvas.spec{width:100%;height:100%;display:block}
 .fwin .wrs{position:absolute;right:0;bottom:0;width:26px;height:26px;touch-action:none;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,#5a6372 50% 56%,transparent 56% 66%,#5a6372 66% 72%,transparent 72%)}
+header{gap:4px!important}#tabSeq,#tabMx,#tabSong,#tabMix{padding:0 7px!important;letter-spacing:.04em!important;font-size:13px!important}
+#modeSeg .btn{min-width:58px!important;padding:0 4px!important;font-size:10.5px!important}#modeSeg .btn small{letter-spacing:.04em!important}
+#kRead{flex-basis:96px!important;padding:0 8px!important}
 #toast{z-index:500}.dlg{z-index:450!important}#winBtn.ico{min-width:40px;padding:0 8px;font-size:15px}
 </style>
 </head>
 <body>
 <div id="app">
  <header>
-  <div class="logo">EMG<small>v0.96</small></div>
-  <div class="seg"><button class="btn on" id="tabSeq">PATTERN</button><button class="btn" id="tabSong">SONG</button><button class="btn" id="tabMix">MIX</button></div>
+  <div class="logo">EMG<small>v0.97</small></div>
+  <div class="seg"><button class="btn on" id="tabSeq">PATTERN</button><button class="btn" id="tabMx">MATRIX</button><button class="btn" id="tabSong">SONG</button><button class="btn" id="tabMix">MIX</button></div>
   <button class="btn big" id="bPlay"><span class="pI">▶</span><span class="sI">■</span></button>
   <button class="btn big" id="bStop" style="display:none">■</button>
   <button class="btn rec" id="bRec">● REC</button>
@@ -654,7 +657,7 @@ select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);bo
  <div class="spLogo"><svg class="spLogoSvg" viewBox="0 0 330 110"></svg><div class="spTag">ELECTRONIC&nbsp;MUSIC&nbsp;GENERATOR</div></div>
  <div class="spDevWrap"><div class="spDev" id="spDev"></div></div>
  <div class="spFoot"><button class="btn big" id="bStart">▶&nbsp; START</button><p>タップして音声を開始します</p><div class="spBy">powered by <b>Shinpal</b></div></div>
- <div class="spVer">EMG v0.96</div></div></div>
+ <div class="spVer">EMG v0.97</div></div></div>
 <script>
 // ================= start screen (splash) =================
 (function(){
@@ -1460,8 +1463,8 @@ function mxConfirm63(ok){const ov=$("mxOv");const d=document.createElement("div"
  const r=document.createElement("div");r.className="mxConfB";const b1=document.createElement("button");b1.className="btn on";b1.textContent="OK（上書き）";b1.onclick=()=>{d.remove();ok()};
  const b2=document.createElement("button");b2.className="btn";b2.textContent="キャンセル";b2.onclick=()=>d.remove();r.append(b1,b2);d.appendChild(r);ov.appendChild(d)}
 function mxOpen(song){MX.song=!!song;if(!MX.song)mxsRestore();if(U.mxQ==null)U.mxQ=lsGet("emg_mxq",384);MX.open=true;MX.bank=U.editPat===LIVEP?0:U.editPat>>4;let ov=$("mxOv");if(!ov){ov=document.createElement("div");ov.id="mxOv";document.body.appendChild(ov)}
- ov.classList.add("on");mxPlace();mxRender();cancelAnimationFrame(MX.raf);const loop=()=>{if(!MX.open)return;mxAnim();MX.raf=requestAnimationFrame(loop)};loop()}
-function mxClose(){MX.cp=null;if(MX.song)mxsRestore();MX.open=false;const ov=$("mxOv");if(ov)ov.classList.remove("on");cancelAnimationFrame(MX.raf)}
+ ov.classList.add("on");mxPlace();mxRender();tabHL();cancelAnimationFrame(MX.raf);const loop=()=>{if(!MX.open)return;mxAnim();MX.raf=requestAnimationFrame(loop)};loop()}
+function mxClose(){MX.cp=null;if(MX.song)mxsRestore();MX.open=false;const ov=$("mxOv");if(ov)ov.classList.remove("on");cancelAnimationFrame(MX.raf);tabHL()}
 // ---- MATRIX to SONG: track mutes recorded into SONG REC rows (applied at the next pattern boundary) ----
 MX.sm={mask:0,pend:0,tB:0,T:0};
 function smSend(){const m=MX.sm.mask;D.tracks.forEach((k,t)=>send(mixArr(t,(k.mute||((m>>t)&1))?1:0)))}
@@ -1529,7 +1532,7 @@ function mxRender(){const ov=$("mxOv");if(!ov||!MX.open)return;const conf=ov.que
  top.appendChild(mxBtn("■ ALL STOP","",mxStopAll));top.appendChild(mxBtn("⤓ CAPTURE","",mxCapture));}
  const cb=mxBtn(MX.cp?MXCP_K[MX.cp.kind]+(MX.cp.src?" 貼り付け中 ✕":"：元を選ぶ ✕"):"COPY ▾","mxMenuB mxCpB"+(MX.cp?" armed":""),()=>mxCpMenu(cb));top.appendChild(cb);
  const ub=mxBtn("↶ UNDO","",()=>{if(MX.undo){if(MX.undo.kind==="all")mxRestoreAll(MX.undo);else MX.undo.forEach(mxRestore);MX.undo=null;markDirty();renderBank();mxRender();toast("元に戻しました")}});ub.disabled=!MX.undo;top.appendChild(ub);
- top.appendChild(mxBtn("✕ 閉じる","mxX",mxClose));ov.appendChild(top);gpRenderBar(ov);
+ ov.appendChild(top);gpRenderBar(ov);
  const g=document.createElement("div");g.className="mxGrid";ov.appendChild(g);dragReorder(g,".mxTrk[data-ri]",(a,b)=>trackDrop(a,b));
  const cols=[];for(let j=0;j<16;j++){const p=MX.bank*16+j;if(p!==LIVEP)cols.push(p)}
  const showLive=MX.bank===3&&!MX.song;g.style.gridTemplateColumns=`92px repeat(${cols.length},minmax(0,1fr))`+(showLive?" minmax(0,1fr)":"");
@@ -2169,7 +2172,7 @@ const RX_COL=[["#ff4b3a","#ff6a3a","#ff8f3a","#ffa83a","#ffc23a","#ffe14a","#fff
 const RX_K4=[["TONE","TONE","TONE","TONE","TONE","TONE","TONE","TONE","TONE","TONE","TONE",null],["SWEEP","TONE","TONE","TONE","TONE","TONE","TONE","TONE","TONE","TONE","TONE","SWEEP"]];
 const RX_K5=[[null,"SNAPPY","NOISE","NOISE","NOISE",null,null,null,"NOISE","NOISE","NOISE",null],["ATTACK","SNAPPY","NOISE","NOISE","NOISE",null,null,null,"NOISE","NOISE","NOISE","ATTACK"]];
 const RXG={M:31,ACC:47,DRV:63,LVL:79};const rxId=(p,k)=>16+p*16+k,rxModel=t=>D.tracks[t].P[RXG.M]>=.5?1:0;
-// RX params moved in v0.96 (old: MODEL 316..LEVEL 319, part 320+p*8+k) so the engine kit mixer can be shared
+// RX params moved in v0.97 (old: MODEL 316..LEVEL 319, part 320+p*8+k) so the engine kit mixer can be shared
 function rxMigrateP(P){const o=P.slice(),n=P.slice();n[31]=o[316];n[47]=o[317];n[63]=o[318];n[79]=o[319];for(let q=0;q<12;q++){for(let k=0;k<7;k++)n[16+q*16+k]=o[320+q*8+k];n[16+q*16+7]=0;n[16+q*16+11]=n[16+q*16+12]=n[16+q*16+13]=.5;n[16+q*16+14]=0}for(let i=208;i<NPAR;i++)n[i]=0;return n}
 const RX_TUNE=v=>{const n=Math.round((v-.5)*14);return (n>0?"+":"")+n};
 const RX_KN=(()=>{const a=[[31,"MODEL",stepFmt(["808","909"])],[47,"ACCENT",pctF],[63,"DRIVE",pctF],[79,"LEVEL",pctF]];for(let p=0;p<12;p++){const nm=RX_N[0][p]+(RX_N[1][p]!==RX_N[0][p]?"/"+RX_N[1][p]:"");[["TUNE",RX_TUNE,1],["DECAY",pctF],["LEVEL",pctF],["PAN",v=>{const c=Math.round((v-.5)*200);return c?(c<0?"L"+(-c):"R"+c):"C"},1],["TONE",pctF],["SNAP",pctF],["DRIVE",pctF]].forEach(([l,f,b],k)=>a.push([rxId(p,k),nm+" "+l,f,b?1:0]))}return a})();
@@ -2514,8 +2517,10 @@ function mlHead(box,t){const M=mlOf(t),bx=document.createElement("div");bx.class
 function mlBanner(box,t){const j=U.mlAsg,bn=document.createElement("div");bn.className="mlBn";bn.innerHTML=`<b>LFO${j+1} ASSIGN</b><span>動かしたいつまみをタップ（ページ切替や FX 画面のつまみも可）</span>`;
  const ex=document.createElement("div");ex.className="mlEx";[[1000,"VOL"],[1001,"PAN"]].concat([0,1,2,3].filter(x=>x!==j).flatMap(x=>[[1010+x,`LFO${x+1} RATE`],[1020+x,`LFO${x+1} AMT`]])).forEach(([id,nm])=>{const b=document.createElement("button");b.className="btn sm";b.textContent=nm;b.onclick=()=>mlAdd(t,id,nm);ex.appendChild(b)});bn.appendChild(ex);
  const cx=document.createElement("button");cx.className="btn sm";cx.textContent="キャンセル";cx.onclick=()=>{U.mlAsg=-1;U.mlOpen=true;U.fxView=false;buildSound()};bn.appendChild(cx);box.insertBefore(bn,box.firstChild)}
-function mlMark(box,t){const M=D.tracks[t].ml;if(!M||!M.A.length)return;const ids=new Set(M.A.map(a=>a.id));box.querySelectorAll(".knob").forEach(k=>{if(k.__hold&&k.__hold.t===t&&ids.has(k.__hold.id))k.classList.add("mlA")})}$("tabSeq").onclick=()=>setPage("seq");$("tabSong").onclick=()=>setPage("song");$("tabMix").onclick=()=>setPage("mix");
-function setPage(p){U.page=p;$("projName").style.visibility=p==="seq"?"hidden":"";setTimeout(pnUpd,0);$("tabSeq").classList.toggle("on",p==="seq");$("tabSong").classList.toggle("on",p==="song");$("tabMix").classList.toggle("on",p==="mix");$("seqPage").classList.toggle("on",p==="seq");$("songPage").classList.toggle("on",p==="song");$("mixPage").classList.toggle("on",p==="mix");$("app").classList.toggle("songMode",p==="song");$("app").classList.toggle("mixMode",p==="mix");if(p==="mix"){renderMix();return}
+function mlMark(box,t){const M=D.tracks[t].ml;if(!M||!M.A.length)return;const ids=new Set(M.A.map(a=>a.id));box.querySelectorAll(".knob").forEach(k=>{if(k.__hold&&k.__hold.t===t&&ids.has(k.__hold.id))k.classList.add("mlA")})}const tabGo=p=>{if(MX.open)mxClose();if(p==="song"&&U.rec)$("bRec").onclick();setPage(p)};
+$("tabSeq").onclick=()=>tabGo("seq");$("tabSong").onclick=()=>tabGo("song");$("tabMix").onclick=()=>tabGo("mix");$("tabMx").onclick=()=>{if(MX.open&&!MX.song)return;if(MX.open)mxClose();mxOpen(false)};
+function tabHL(){const m=!!(MX.open&&!MX.song);$("tabMx").classList.toggle("on",m);$("tabSeq").classList.toggle("on",!m&&U.page==="seq");$("tabSong").classList.toggle("on",!m&&U.page==="song");$("tabMix").classList.toggle("on",!m&&U.page==="mix")}
+function setPage(p){U.page=p;$("projName").style.visibility=p==="seq"?"hidden":"";$("projName").style.display=p==="seq"?"none":"";setTimeout(pnUpd,0);$("tabSeq").classList.toggle("on",p==="seq");$("tabSong").classList.toggle("on",p==="song");$("tabMix").classList.toggle("on",p==="mix");tabHL();$("seqPage").classList.toggle("on",p==="seq");$("songPage").classList.toggle("on",p==="song");$("mixPage").classList.toggle("on",p==="mix");$("app").classList.toggle("songMode",p==="song");$("app").classList.toggle("mixMode",p==="mix");if(p==="mix"){renderMix();return}
  if(p==="seq"){requestAnimationFrame(()=>{sizeCanvases();renderBottom()});needDraw=true}else{renderChain();renderSBank();renderSongStat()}}
 
 // ================= tracks =================
@@ -2538,7 +2543,6 @@ function renderBank(){
  for(let j=0;j<16;j++){const p=U.bank*16+j,b=document.createElement("button");
   const has=D.pats[p].tr.some(l=>l.length);if(!U.copy&&U.pasted&&U.pasted.size)U.pasted.clear();b.className="pad bk"+(p>>4)+(has?" has":"")+(U.copy&&U.pasted&&U.pasted.has(p)?" pasted":"")+(p===U.editPat?" cur":"")+(A.pl&&A.md===0&&A.q===p?" q":"")+(U.copy&&p!==U.copy.src?" tgt":"");b.textContent=patName(p);
   b.onclick=()=>{if(b.__drag&&performance.now()-b.__drag<400)return;selectPattern(p)};mxHookPad(b,p);bank.appendChild(b)}
- if(!$("bMx")){const m=document.createElement("button");m.className="btn sm";m.id="bMx";m.innerHTML="▦<small>MATRIX</small>";m.title="PATTERN MATRIX";m.onclick=()=>MX.open&&!MX.song?mxClose():mxOpen(false);$("bankStrip").appendChild(m)}
 }
 function selectPattern(p){
  if(!MX.gpInt)MX.gp=null;
